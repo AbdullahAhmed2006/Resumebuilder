@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{{ resume.full_name }} – CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+/* PROFESSIONAL 3 — Executive premium: dark left panel, gold accents */
+body{background:#fff;margin:0;font-family:'Inter',sans-serif;color:#1a1a2e;}
+.cv-wrap{display:table;width:100%;min-height:100vh;}
+.cv-sidebar{display:table-cell;width:280px;min-width:280px;vertical-align:top;background:#1a1a2e;color:#e8e4d0;padding:44px 28px;}
+.cv-main{display:table-cell;vertical-align:top;padding:44px 40px;background:#fefefe;}
+.cv-photo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #c9a84c;display:block;margin:0 auto 18px;}
+.cv-name-sb{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;color:white;text-align:center;line-height:1.3;margin-bottom:6px;}
+.cv-divider{width:40px;height:2px;background:#c9a84c;margin:10px auto 18px;}
+.sb-h{font-size:.65rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:#c9a84c;margin:20px 0 10px;}
+.sb-item{font-size:.82rem;margin-bottom:7px;color:#e8e4d0;display:flex;gap:7px;align-items:flex-start;}
+.sb-item i{color:#c9a84c;width:14px;flex-shrink:0;padding-top:3px;}
+.sk-item{font-size:.82rem;color:#e8e4d0;padding:4px 0;border-bottom:1px solid rgba(201,168,76,.2);}
+/* main */
+.m-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#1a1a2e;margin-bottom:2px;}
+.m-gold-rule{height:3px;background:linear-gradient(90deg,#c9a84c,#f5e6a3,#c9a84c);margin-bottom:16px;}
+.m-summary{color:#4b5563;font-size:.88rem;line-height:1.7;margin-bottom:22px;}
+.m-h{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:#1a1a2e;margin:20px 0 12px;padding-bottom:5px;border-bottom:1px solid #c9a84c;}
+.entry{margin-bottom:16px;}
+.entry-title{font-weight:700;font-size:.92rem;color:#1a1a2e;}
+.entry-sub{color:#c9a84c;font-size:.82rem;font-weight:600;}
+.entry-date{color:#9ca3af;font-size:.78rem;margin:2px 0 4px;}
+.entry-desc{color:#4b5563;font-size:.85rem;line-height:1.6;}
+@media print{.cv-action-bar,.navbar,footer{display:none!important;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}
+</style>
+</head>
+<body>
+{% include 'cv_action_bar.html' %}
+<div class="cv-wrap">
+  <div class="cv-sidebar">
+    {% if pic_url %}<img src="{{ pic_url }}" class="cv-photo" alt="Profile">{% endif %}
+    <div class="cv-name-sb">{{ resume.full_name }}</div>
+    <div class="cv-divider"></div>
+    <div class="sb-h">Contact</div>
+    {% if resume.email %}<div class="sb-item"><i class="fas fa-envelope"></i>{{ resume.email }}</div>{% endif %}
+    {% if resume.phone %}<div class="sb-item"><i class="fas fa-phone"></i>{{ resume.phone }}</div>{% endif %}
+    {% if resume.address %}<div class="sb-item"><i class="fas fa-map-marker-alt"></i>{{ resume.address }}</div>{% endif %}
+    {% if resume.linkedin %}<div class="sb-item"><i class="fab fa-linkedin"></i>LinkedIn</div>{% endif %}
+    {% if resume.portfolio %}<div class="sb-item"><i class="fas fa-globe"></i>Portfolio</div>{% endif %}
+    {% if resume.skills %}
+    <div class="sb-h">Core Skills</div>
+    {% for s in resume.skills %}<div class="sk-item">{{ s }}</div>{% endfor %}
+    {% endif %}
+    {% if resume.certifications %}
+    <div class="sb-h">Certifications</div>
+    {% for c in resume.certifications %}
+    <div class="sb-item" style="flex-direction:column;gap:1px;">
+      <span style="font-weight:700;color:#e8e4d0;">{{ c.name }}</span>
+      <span style="font-size:.73rem;color:#c9a84c;">{{ c.organization }}{% if c.date %} · {{ c.date }}{% endif %}</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+  <div class="cv-main">
+    <div class="m-name">{{ resume.full_name }}</div>
+    <div class="m-gold-rule"></div>
+    {% if resume.career_summary %}<p class="m-summary">{{ resume.career_summary }}</p>{% endif %}
+    {% if resume.experience %}<div class="m-h">Professional Experience</div>
+    {% for e in resume.experience %}
+    <div class="entry">
+      <div class="entry-title">{{ e.jobTitle }}</div>
+      <div class="entry-sub">{{ e.company }}{% if e.location %} · {{ e.location }}{% endif %}</div>
+      <div class="entry-date">{{ e.startDate }} – {{ e.endDate }}</div>
+      {% if e.description %}<div class="entry-desc">{{ e.description }}</div>{% endif %}
+    </div>
+    {% endfor %}{% endif %}
+    {% if resume.education %}<div class="m-h">Education</div>
+    {% for e in resume.education %}
+    <div class="entry">
+      <div class="entry-title">{{ e.degree }} in {{ e.field }}</div>
+      <div class="entry-sub">{{ e.school }}</div>
+      <div class="entry-date">{{ e.year }}</div>
+    </div>
+    {% endfor %}{% endif %}
+    {% if resume.projects %}<div class="m-h">Projects</div>
+    {% for p in resume.projects %}
+    <div class="entry">
+      <div class="entry-title">{{ p.title }}</div>
+      {% if p.description %}<div class="entry-desc">{{ p.description }}</div>{% endif %}
+    </div>
+    {% endfor %}{% endif %}
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

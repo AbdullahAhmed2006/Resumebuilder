@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Build Your CV — CV Builder{% endblock %}
+
+{% block content %}
+<section style="background:var(--bg-sidebar);padding:2rem 0;">
+  <div class="container flex-between">
+    <div>
+      <h1 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;">📝 My CV Details</h1>
+      <p class="text-muted fs-sm">Fill in your information below — it will be applied to all templates.</p>
+    </div>
+    <a href="{{ url_for('templates_page') }}" class="btn btn-primary"><i class="fas fa-th-large"></i> Choose
+      Template</a>
+  </div>
+</section>
+
+<div class="container mt-4 mb-5">
+  <form method="POST" enctype="multipart/form-data" id="cvForm">
+    <!-- Hidden counters -->
+    <input type="hidden" id="edu_count" name="edu_count" value="0">
+    <input type="hidden" id="exp_count" name="exp_count" value="0">
+    <input type="hidden" id="proj_count" name="proj_count" value="0">
+    <input type="hidden" id="cert_count" name="cert_count" value="0">
+    {% if resume and resume.profile_pic %}
+    <input type="hidden" name="existing_pic" value="{{ resume.profile_pic }}">
+    {% endif %}
+
+    <!-- Personal Info -->
+    <div class="card mb-3">
+      <div class="card-header" style="color:var(--primary);background:var(--primary-light);">
+        <i class="fas fa-user"></i> Personal Information
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name <span style="color:var(--danger);">*</span></label>
+            <input type="text" name="full_name" class="form-control" value="{{ resume.full_name if resume else '' }}"
+              placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span style="color:var(--danger);">*</span></label>
+            <input type="email" name="email" class="form-control" value="{{ resume.email if resume else '' }}"
+              placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" name="phone" class="form-control" value="{{ resume.phone if resume else '' }}"
+              placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address / Location</label>
+            <input type="text" name="address" class="form-control" value="{{ resume.address if resume else '' }}"
+              placeholder="City, Country">
+          </div>
+          <div class="form-group">
+            <label class="form-label">LinkedIn URL</label>
+            <input type="url" name="linkedin" class="form-control" value="{{ resume.linkedin if resume else '' }}"
+              placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Portfolio / Website</label>
+            <input type="url" name="portfolio" class="form-control" value="{{ resume.portfolio if resume else '' }}"
+              placeholder="https://mysite.com">
+          </div>
+        </div>
+        <div class="form-group mt-2">
+          <label class="form-label">Profile Photo</label>
+          {% if resume and resume.profile_pic %}
+          <div class="mb-2"><img src="{{ url_for('static', filename='uploads/' + resume.profile_pic) }}"
+              style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);"></div>
+          {% endif %}
+          <input type="file" name="profile_pic" class="form-control" accept="image/*">
+          <span class="fs-sm text-muted">JPG / PNG, max 5MB</span>
+        </div>
+        <div class="form-group mt-2">
+          <label class="form-label">Career Summary / Objective</label>
+          <textarea name="career_summary" class="form-control" rows="4"
+            placeholder="Brief overview of your background, skills and career goals...">{{ resume.career_summary if resume else '' }}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card mb-3">
+      <div class="card-header" style="color:var(--success);background:#ecfdf5;">
+        <i class="fas fa-star"></i> Skills
+      </div>
+      <div class="card-body">
+        <div id="skillsContainer"></div>
+        <button type="button" class="btn btn-sm" style="background:var(--success);color:white;" onclick="addSkill()"><i
+            class="fas fa-plus"></i> Add Skill</button>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="card mb-3">
+      <div class="card-header" style="color:#0284c7;background:#e0f2fe;">
+        <i class="fas fa-graduation-cap"></i> Education
+      </div>
+      <div class="card-body">
+        <div id="educationContainer"></div>
+        <button type="button" class="btn btn-sm" style="background:#0284c7;color:white;" onclick="addEducation()"><i
+            class="fas fa-plus"></i> Add Education</button>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="card mb-3">
+      <div class="card-header" style="color:#d97706;background:#fffbeb;">
+        <i class="fas fa-briefcase"></i> Work Experience
+      </div>
+      <div class="card-body">
+        <div id="experienceContainer"></div>
+        <button type="button" class="btn btn-sm" style="background:#d97706;color:white;" onclick="addExperience()"><i
+            class="fas fa-plus"></i> Add Experience</button>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card mb-3">
+      <div class="card-header" style="color:var(--danger);background:#fef2f2;">
+        <i class="fas fa-project-diagram"></i> Projects
+      </div>
+      <div class="card-body">
+        <div id="projectsContainer"></div>
+        <button type="button" class="btn btn-sm btn-danger" onclick="addProject()"><i class="fas fa-plus"></i> Add
+          Project</button>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="card mb-4">
+      <div class="card-header" style="color:#7c3aed;background:#ede9fe;">
+        <i class="fas fa-certificate"></i> Certifications
+      </div>
+      <div class="card-body">
+        <div id="certsContainer"></div>
+        <button type="button" class="btn btn-sm" style="background:var(--primary);color:white;"
+          onclick="addCertification()"><i class="fas fa-plus"></i> Add Certification</button>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="flex-between">
+      <a href="{{ url_for('index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+      <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save"></i> Save & Choose Template</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<div id="resume-data" data-skills="{{ (resume.skills | tojson | forceescape) if resume and resume.skills else '[]' }}"
+  data-education="{{ (resume.education | tojson | forceescape) if resume and resume.education else '[]' }}"
+  data-experience="{{ (resume.experience | tojson | forceescape) if resume and resume.experience else '[]' }}"
+  data-projects="{{ (resume.projects | tojson | forceescape) if resume and resume.projects else '[]' }}"
+  data-certs="{{ (resume.certifications | tojson | forceescape) if resume and resume.certifications else '[]' }}"
+  style="display: none;"></div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Pre-populate from server data using data attributes to avoid IDE Jinja linting errors
+    const resumeDataNode = document.getElementById('resume-data');
+    const savedSkills = JSON.parse(resumeDataNode.getAttribute('data-skills'));
+    const savedEdu = JSON.parse(resumeDataNode.getAttribute('data-education'));
+    const savedExp = JSON.parse(resumeDataNode.getAttribute('data-experience'));
+    const savedProj = JSON.parse(resumeDataNode.getAttribute('data-projects'));
+    const savedCerts = JSON.parse(resumeDataNode.getAttribute('data-certs'));
+
+    if (savedSkills.length > 0) savedSkills.forEach(s => addSkill(s));
+    else addSkill();
+
+    if (savedEdu.length > 0) savedEdu.forEach(e => addEducation(e));
+    else addEducation();
+
+    if (savedExp.length > 0) savedExp.forEach(e => addExperience(e));
+    else addExperience();
+
+    if (savedProj.length > 0) savedProj.forEach(p => addProject(p));
+
+    if (savedCerts.length > 0) savedCerts.forEach(c => addCertification(c));
+
+    syncCounts();
+  });
+</script>
+{% endblock %}

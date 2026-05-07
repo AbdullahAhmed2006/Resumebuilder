@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Choose Template — CV Builder{% endblock %}
+{% block content %}
+<section style="background:var(--bg-sidebar);padding:2rem 0;border-bottom:1px solid var(--border);">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h1 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;margin:0;">🎨 Choose Your Template</h1>
+      <p class="text-muted fs-sm" style="margin:.25rem 0 0;">Click a template to preview and print your CV.</p>
+    </div>
+    <a href="{{ url_for('form') }}" class="btn btn-secondary"><i class="fas fa-edit"></i> Edit Details</a>
+  </div>
+</section>
+
+<div class="container mt-4 mb-5">
+
+  <!-- Modern -->
+  <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--primary);">⚡ Modern Templates</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;">
+    {% for slug, tname, desc in [
+      ('modern1','Modern Minimal','Indigo sidebar, clean main'),
+      ('modern2','Modern Vibrant','Pink banner header with photo'),
+      ('modern3','Modern Elegant','Teal header, icon-enriched'),
+      ('modern4','Modern Creative','Dark green sidebar layout'),
+      ('modern5','Modern Warm','Amber gradient, cream body'),
+    ] %}
+    <a href="{{ url_for('view_cv', template_name=slug) }}" style="text-decoration:none;" class="card template-card">
+      <div class="template-preview tpl-{{ slug }}">
+        <div class="template-overlay"><span style="color:white;font-weight:700;">Preview & Print →</span></div>
+        <div style="text-align:center;padding:1rem;pointer-events:none;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 auto .5rem;"></div>
+          <div style="width:80px;height:8px;background:rgba(255,255,255,.5);border-radius:4px;margin:.25rem auto;"></div>
+          <div style="width:100px;height:5px;background:rgba(255,255,255,.3);border-radius:4px;margin:.25rem auto;"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);margin-bottom:.25rem;">{{ tname }}</h5>
+        <p class="text-muted fs-sm" style="margin:0;">{{ desc }}</p>
+        <div class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;display:flex;">Select</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Professional -->
+  <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--text-muted);">💼 Professional Templates</h3>
+  <style>
+    .bg-professional1 { background: #333; }
+    .bg-professional2 { background: #1e3a8a; }
+    .bg-professional3 { background: #0f172a; }
+  </style>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;">
+    {% for slug, tname, desc in [
+      ('professional1','Classic Corporate','Black & white, ATS-safe'),
+      ('professional2','Professional Modern','Navy header, two columns'),
+      ('professional3','Executive','Dark navy + gold accents'),
+    ] %}
+    <a href="{{ url_for('view_cv', template_name=slug) }}" style="text-decoration:none;" class="card template-card">
+      <div class="template-preview tpl-{{ slug }}">
+        <div class="template-overlay"><span style="color:white;font-weight:700;">Preview & Print →</span></div>
+        <div style="width:120px;height:160px;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:10px;pointer-events:none;display:flex;flex-direction:column;gap:6px;">
+          <!-- Header -->
+          <div class="bg-{{ slug }}" style="width:100%;height:14px;border-radius:2px;display:flex;align-items:center;padding:0 5px;">
+            <div style="width:40%;height:4px;background:rgba(255,255,255,.8);border-radius:2px;"></div>
+          </div>
+          <!-- Columns -->
+          <div style="display:flex;gap:6px;flex:1;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:80%;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+              <div style="width:100%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:90%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:60%;height:4px;background:#cbd5e1;border-radius:2px;margin-top:4px;"></div>
+              <div style="width:100%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:95%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+            </div>
+            <div style="flex:2;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:40%;height:5px;background:#94a3b8;border-radius:2px;"></div>
+              <div style="width:100%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:100%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:80%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+              <div style="width:50%;height:5px;background:#94a3b8;border-radius:2px;margin-top:4px;"></div>
+              <div style="width:100%;height:3px;background:#e2e8f0;border-radius:2px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);margin-bottom:.25rem;">{{ tname }}</h5>
+        <p class="text-muted fs-sm" style="margin:0;">{{ desc }}</p>
+        <div class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;display:flex;">Select</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Basic -->
+  <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--text);">📄 Basic Templates</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;max-width:480px;">
+    {% for slug, tname, desc in [
+      ('basic1','Basic Classic','Minimal pure B&W'),
+      ('basic2','Basic Modern','Simple clean grey tones'),
+    ] %}
+    <a href="{{ url_for('view_cv', template_name=slug) }}" style="text-decoration:none;" class="card template-card">
+      <div class="template-preview tpl-{{ slug }}">
+        <div class="template-overlay"><span style="font-weight:700;color:white;">Preview & Print →</span></div>
+        <div style="width:120px;height:160px;background:#fff;border:1px solid #ccc;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.05);padding:10px;pointer-events:none;display:flex;flex-direction:column;gap:5px;">
+           <div style="text-align:center;border-bottom:1px solid #eee;padding-bottom:5px;margin-bottom:5px;">
+             <div style="width:60%;height:6px;background:#555;border-radius:2px;margin:0 auto 3px;"></div>
+             <div style="width:40%;height:3px;background:#999;border-radius:2px;margin:0 auto;"></div>
+           </div>
+           <div style="width:30%;height:4px;background:#666;border-radius:2px;"></div>
+           <div style="width:100%;height:3px;background:#e5e5e5;border-radius:2px;"></div>
+           <div style="width:100%;height:3px;background:#e5e5e5;border-radius:2px;"></div>
+           <div style="width:85%;height:3px;background:#e5e5e5;border-radius:2px;"></div>
+           
+           <div style="width:40%;height:4px;background:#666;border-radius:2px;margin-top:4px;"></div>
+           <div style="width:100%;height:3px;background:#e5e5e5;border-radius:2px;"></div>
+           <div style="width:90%;height:3px;background:#e5e5e5;border-radius:2px;"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);margin-bottom:.25rem;">{{ tname }}</h5>
+        <p class="text-muted fs-sm" style="margin:0;">{{ desc }}</p>
+        <div class="btn btn-sm" style="width:100%;justify-content:center;margin-top:.75rem;display:flex;background:var(--text);color:var(--bg);">Select</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

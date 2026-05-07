@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}CV Builder — Create Your Professional Resume{% endblock %}
+
+{% block extra_css %}
+<style>
+.how-steps > div:nth-child(1){animation-delay:0s;}
+.how-steps > div:nth-child(2){animation-delay:.1s;}
+.how-steps > div:nth-child(3){animation-delay:.2s;}
+.how-steps > div:nth-child(4){animation-delay:.3s;}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+      <div class="fade-in">
+        <h1>Build a <span style="color:#c4b5fd;">Professional</span> Resume in Minutes</h1>
+        <p>Choose from 10 stunning templates. Fill in your details. Print or download as PDF — instantly, for free.</p>
+        <div class="flex gap-2 mt-3">
+          {% if session.user_id %}
+            <a href="{{ url_for('templates_page') }}" class="btn btn-outline btn-lg"><i class="fas fa-rocket"></i> Choose Template</a>
+          {% else %}
+            <a href="{{ url_for('register') }}" class="btn btn-outline btn-lg"><i class="fas fa-rocket"></i> Get Started Free</a>
+            <a href="{{ url_for('login') }}" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);">Log In</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="text-center fade-in fade-in-delay-2" style="font-size:9rem;opacity:.6;">📄</div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" style="background:var(--bg-card);">
+  <div class="container text-center">
+    <h2 class="section-title">Why CV Builder?</h2>
+    <p class="section-subtitle">Everything you need to land your next job</p>
+    <div class="grid-3">
+      <div class="card fade-in fade-in-delay-1" style="padding:2rem;text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 1rem;"><i class="fas fa-palette"></i></div>
+        <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:.5rem;">10 Templates</h4>
+        <p class="text-muted fs-sm">Modern, Professional, and Basic styles — something for every industry.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2" style="padding:2rem;text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 1rem;"><i class="fas fa-bolt"></i></div>
+        <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:.5rem;">Fill Once, Try All</h4>
+        <p class="text-muted fs-sm">Enter your data once and instantly preview it in any of the 10 templates.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-3" style="padding:2rem;text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 1rem;"><i class="fas fa-print"></i></div>
+        <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:.5rem;">Perfect PDF Output</h4>
+        <p class="text-muted fs-sm">Browser-native printing — colors and layout are 100% pixel perfect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Template Previews -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">Available Templates</h2>
+      <p class="section-subtitle">Click any template to start building</p>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--primary);">⚡ Modern</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;">
+      {% for slug, tname, desc in [
+        ('modern1','Modern Minimal','Clean sidebar with gradient'),
+        ('modern2','Modern Vibrant','Bold header with photo'),
+        ('modern3','Modern Elegant','Teal accent, icon-rich'),
+        ('modern4','Modern Creative','Green accent, sidebar layout'),
+        ('modern5','Modern Warm','Warm amber tones'),
+      ] %}
+      {% if session.user_id %}
+        {% set card_href = url_for('view_cv', template_name=slug) %}
+      {% else %}
+        {% set card_href = url_for('register') %}
+      {% endif %}
+      <a href="{{ card_href }}" style="text-decoration:none;" class="card template-card">
+        <div class="template-preview tpl-{{ slug }}">
+          <div class="template-overlay"><span style="color:white;font-weight:700;font-size:1rem;">Use This →</span></div>
+          <div style="text-align:center;padding:1rem;pointer-events:none;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 auto .5rem;"></div>
+            <div style="width:80px;height:8px;background:rgba(255,255,255,.5);border-radius:4px;margin:.25rem auto;"></div>
+            <div style="width:100px;height:5px;background:rgba(255,255,255,.3);border-radius:4px;margin:.25rem auto;"></div>
+            <div style="width:90px;height:5px;background:rgba(255,255,255,.3);border-radius:4px;margin:.25rem auto;"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);">{{ tname }}</h5>
+          <p class="text-muted fs-sm">{{ desc }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--text-muted);">💼 Professional</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;">
+      {% for slug, tname, desc in [
+        ('professional1','Classic Corporate','Traditional clean layout'),
+        ('professional2','Professional Modern','Structured two-column'),
+        ('professional3','Executive','Navy sidebar, gold accents'),
+      ] %}
+      {% if session.user_id %}
+        {% set card_href = url_for('view_cv', template_name=slug) %}
+      {% else %}
+        {% set card_href = url_for('register') %}
+      {% endif %}
+      <a href="{{ card_href }}" style="text-decoration:none;" class="card template-card">
+        <div class="template-preview tpl-{{ slug }}">
+          <div class="template-overlay"><span style="color:white;font-weight:700;">Use This →</span></div>
+          <div style="text-align:center;padding:1rem;pointer-events:none;">
+            <div style="width:80px;height:10px;background:rgba(0,0,0,.2);border-radius:4px;margin:.25rem auto;"></div>
+            <div style="width:100px;height:6px;background:rgba(0,0,0,.12);border-radius:4px;margin:.25rem auto;"></div>
+            <div style="width:90px;height:5px;background:rgba(0,0,0,.08);border-radius:4px;margin:.25rem auto;"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);">{{ tname }}</h5>
+          <p class="text-muted fs-sm">{{ desc }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--text);">📄 Basic</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;max-width:500px;">
+      {% for slug, tname, desc in [
+        ('basic1','Basic Classic','Minimal B&W, ATS-safe'),
+        ('basic2','Basic Modern','Simple clean typography'),
+      ] %}
+      {% if session.user_id %}
+        {% set card_href = url_for('view_cv', template_name=slug) %}
+      {% else %}
+        {% set card_href = url_for('register') %}
+      {% endif %}
+      <a href="{{ card_href }}" style="text-decoration:none;" class="card template-card">
+        <div class="template-preview tpl-{{ slug }}">
+          <div class="template-overlay"><span style="font-weight:700;">Use This →</span></div>
+        </div>
+        <div class="card-body">
+          <h5 style="font-family:var(--font-display);font-weight:700;color:var(--text);">{{ tname }}</h5>
+          <p class="text-muted fs-sm">{{ desc }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" style="background:var(--bg-card);">
+  <div class="container text-center">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">4 simple steps to your perfect CV</p>
+    <div class="grid-4 how-steps">
+      {% for n, icon, title, desc in [
+        (1,'fa-user-plus','Register','Create your free account in seconds'),
+        (2,'fa-edit','Fill Details','Add your education, experience and skills'),
+        (3,'fa-th-large','Pick Template','Choose from 10 beautiful designs'),
+        (4,'fa-download','Download','Print to PDF with perfect formatting'),
+      ] %}
+      <div class="fade-in">
+        <div class="step-circle">{{ n }}</div>
+        <h5 style="font-family:var(--font-display);font-weight:700;">{{ title }}</h5>
+        <p class="text-muted fs-sm">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-4">
+      {% if session.user_id %}
+        <a href="{{ url_for('form') }}" class="btn btn-primary btn-lg"><i class="fas fa-arrow-right"></i> Build My CV</a>
+      {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start for Free</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
